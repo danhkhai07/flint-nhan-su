@@ -1,0 +1,28 @@
+{
+  "modules": ["nhansu"],
+  "brand": { "name": "Flint Nhân sự", "tagline": "Lịch ca, chấm công, hoa hồng và lương", "accent": "#1d5fb8", "logo": "/flint.svg" },
+  "layout": "side",
+  "company": {
+    "name": "Trung tâm xe máy Flint Demo",
+    "address": "215 Quốc lộ 13, Hiệp Bình Phước, Thủ Đức, TP.HCM",
+    "phone": "0900 000 000",
+    "taxCode": "0300000000",
+    "bank": "Ngân hàng Demo · 0000 0000 0000"
+  },
+  "labels": {},
+  "currency": { "code": "VND", "symbol": "₫", "decimals": 0 },
+  "utcOffsetMinutes": 420,
+  "numbering": { "employee": "NV" },
+  "paymentMethods": ["Chuyển khoản", "Tiền mặt"],
+  "hr": {
+    "positions": ["Quản lý", "Kế toán", "Bán hàng", "Thu ngân", "Kỹ thuật viên", "Thợ phụ"],
+    "teams": ["Văn phòng", "Cửa hàng", "Xưởng"],
+    "standardDays": 26,
+    "restDays": []
+  },
+  "demo": {
+    "enabled": true,
+    "seed": "demo.json",
+    "users": [["chu", "Anh Dũng", "owner"], ["quanly", "Hoàng Lan", "manager"], ["ketoan", "Ngọc Mai", "accountant"], ["nghia", "Trọng Nghĩa", "staff"]]
+  }
+}

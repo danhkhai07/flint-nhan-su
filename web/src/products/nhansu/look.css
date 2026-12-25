@@ -1,0 +1,15 @@
+/* Flint Nhân sự by itself: white menu, light page, one colour that leads (Cấu hình, "Màu chính"). Every tint is mixed from it; red is kept for what needs a look. */
+:root {
+  --canvas: color-mix(in srgb, var(--accent) 6%, #fafbfc); --line: color-mix(in srgb, var(--accent) 7%, #e5e9ed); --ink: #22313a; --muted: #596770;
+  --action: var(--accent); --deep: var(--accent); --series: var(--accent); --amber: #45525f; --red: #b8322a; --green: var(--accent-ink);
+}
+.button.primary { border-color: var(--accent); background: var(--accent); color: #fff; } .button.primary:hover { border-color: var(--accent-ink); background: var(--accent-ink); filter: none; }
+.toast { background: #22313a; } .toast.error { background: var(--red); } .toast .icon { color: #fff; }
+.state.blue, .state.green, .badge.green { background: color-mix(in srgb, var(--accent) 13%, white); color: var(--accent-ink); } .state.green { padding-inline: 10px; } .state.green .icon { color: inherit; } .state.amber, .badge.amber { background: #e9edf2; color: #45525f; } .state.red { background: #fbe9e6; color: var(--red); } .notice { background: #eef1f5; color: var(--ink); }
+
+/* the menu on the left */
+.sidebar { background: #fff; box-shadow: inset -1px 0 var(--line); } .sidebar .brand { padding: 0 10px; } .sidebar :focus-visible { outline-color: var(--accent); }
+.sidebar > a:not(.brand, .pos-link) { color: #3b4952; } .sidebar > a:not(.brand, .pos-link):hover { background: color-mix(in srgb, var(--accent) 6%, white); color: var(--ink); } .sidebar > a:not(.pos-link) .icon { color: #7a8791; }
+.sidebar > a.active:not(.brand, .pos-link) { background: color-mix(in srgb, var(--accent) 12%, white); color: var(--accent-ink); } .sidebar > a.active:not(.pos-link) .icon { color: var(--accent); }
+.subnav a { color: #5b6871; } .subnav a:hover { background: color-mix(in srgb, var(--accent) 6%, white); color: var(--ink); } .subnav .here { color: var(--accent-ink); }
+.sidebar .me { color: var(--ink); } .sidebar .me :is(label, small) { color: var(--muted); } .sidebar .me select { border-color: var(--line); background-color: #fff; color: var(--ink); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23596770' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.500 4.500 6 8l3.500-3.500'/%3E%3C/svg%3E"); }

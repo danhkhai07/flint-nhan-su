@@ -1,0 +1,46 @@
+{
+  "hr": {
+    "shifts": [
+      { "key": "day", "name": "Ca ngày", "start": "08:00", "end": "17:00", "rest": 60, "credit": 1 },
+      { "key": "late", "name": "Ca chiều", "start": "12:00", "end": "21:00", "rest": 60, "credit": 1 },
+      { "key": "eve", "name": "Ca tối", "start": "17:00", "end": "21:00", "rest": 0, "credit": 0.5 }
+    ],
+    "plans": [
+      { "key": "sales", "name": "Bán hàng", "rules": [{ "label": "Hoa hồng doanh số", "basis": "typed", "stepwise": false, "tiers": [{ "from": 0, "pct": 1 }, { "from": 150000000, "pct": 1.5 }, { "from": 250000000, "pct": 2 }] }] },
+      { "key": "tech", "name": "Thợ sửa chữa", "rules": [{ "label": "Hoa hồng tiền công", "basis": "typed", "stepwise": true, "tiers": [{ "from": 0, "pct": 10 }, { "from": 20000000, "pct": 15 }] }] }
+    ],
+    "people": [
+      { "code": "NV001", "name": "Hoàng Lan", "phone": "0900 000 101", "position": "Quản lý", "team": "Văn phòng", "user": "quanly", "since": 1460, "leave_days": 12, "insured": true, "insurance_salary": 9000000, "tax": "steps", "dependents": 1, "bank_name": "Ngân hàng Demo", "bank_account": "0000 0001",
+        "terms": { "kind": "month", "base": 16000000, "allowances": [{ "label": "Phụ cấp trách nhiệm", "amount": 2000000 }, { "label": "Ăn trưa", "amount": 30000, "per_day": true, "exempt": true }] }, "week": ["", "day", "day", "day", "day", "day", "day"] },
+      { "code": "NV002", "name": "Ngọc Mai", "phone": "0900 000 102", "position": "Kế toán", "team": "Văn phòng", "user": "ketoan", "since": 980, "leave_days": 12, "insured": true, "insurance_salary": 7000000, "tax": "steps", "bank_name": "Ngân hàng Demo", "bank_account": "0000 0002",
+        "terms": { "kind": "month", "base": 11000000, "allowances": [{ "label": "Ăn trưa", "amount": 30000, "per_day": true, "exempt": true }] }, "week": ["", "day", "day", "day", "day", "day", "day"] },
+      { "code": "NV003", "name": "Minh Anh", "phone": "0900 000 103", "position": "Bán hàng", "team": "Cửa hàng", "since": 720, "leave_days": 12, "insured": true, "insurance_salary": 6000000, "tax": "steps", "plan": "sales", "bank_name": "Ngân hàng Demo", "bank_account": "0000 0003",
+        "terms": { "kind": "month", "base": 7500000, "allowances": [{ "label": "Xăng xe, điện thoại", "amount": 500000 }, { "label": "Ăn trưa", "amount": 30000, "per_day": true, "exempt": true }] }, "week": ["day", "day", "", "day", "day", "late", "late"], "figures": [265000000, 238000000, 262000000] },
+      { "code": "NV004", "name": "Quốc Bảo", "phone": "0900 000 104", "position": "Bán hàng", "team": "Cửa hàng", "since": 410, "ending": 18, "leave_days": 12, "insured": true, "insurance_salary": 6000000, "tax": "steps", "plan": "sales", "bank_name": "Ngân hàng Demo", "bank_account": "0000 0004",
+        "terms": { "kind": "month", "base": 7000000, "allowances": [{ "label": "Ăn trưa", "amount": 30000, "per_day": true, "exempt": true }] }, "week": ["late", "late", "late", "", "late", "day", "day"], "figures": [172000000, 141000000, 156000000], "missing": true },
+      { "code": "NV005", "name": "Thu Hà", "phone": "0900 000 105", "position": "Thu ngân", "team": "Cửa hàng", "since": 130, "leave_days": 0, "tax": "flat", "bank_name": "Ngân hàng Demo", "bank_account": "0000 0005",
+        "terms": { "kind": "hour", "base": 32000 }, "week": ["eve", "eve", "eve", "eve", "", "eve", "eve"] },
+      { "code": "NV006", "name": "Trọng Nghĩa", "phone": "0900 000 106", "position": "Kỹ thuật viên", "team": "Xưởng", "user": "nghia", "since": 1210, "leave_days": 12, "insured": true, "insurance_salary": 8000000, "tax": "steps", "dependents": 2, "plan": "tech", "bank_name": "Ngân hàng Demo", "bank_account": "0000 0006",
+        "terms": { "kind": "month", "base": 11000000, "allowances": [{ "label": "Phụ cấp tay nghề", "amount": 1000000 }, { "label": "Ăn trưa", "amount": 30000, "per_day": true, "exempt": true }] }, "week": ["day", "", "day", "day", "day", "day", "day"], "figures": [38500000, 34200000, 36800000] },
+      { "code": "NV007", "name": "Hữu Phước", "phone": "0900 000 107", "position": "Kỹ thuật viên", "team": "Xưởng", "since": 560, "leave_days": 12, "insured": true, "insurance_salary": 6500000, "tax": "steps", "plan": "tech", "bank_name": "Ngân hàng Demo", "bank_account": "0000 0007",
+        "terms": { "kind": "month", "base": 9000000, "allowances": [{ "label": "Ăn trưa", "amount": 30000, "per_day": true, "exempt": true }] }, "week": ["", "day", "day", "day", "day", "day", "day"], "figures": [29400000, 25700000, 21900000], "forgot": true },
+      { "code": "NV008", "name": "Quang Vinh", "phone": "0900 000 108", "position": "Thợ phụ", "team": "Xưởng", "since": 47, "ending": 43, "leave_days": 0, "tax": "flat", "bank_name": "Ngân hàng Demo", "bank_account": "0000 0008",
+        "terms": { "kind": "day", "base": 280000 }, "week": ["day", "day", "day", "", "day", "day", "day"] }
+    ],
+    "leaves": [
+      { "code": "NV002", "in": 0, "days": 1, "kind": "annual", "state": "granted", "reason": "Đưa con đi khám" },
+      { "code": "NV001", "in": -16, "days": 2, "kind": "annual", "state": "granted", "reason": "Việc gia đình" },
+      { "code": "NV007", "in": -34, "days": 1, "kind": "unpaid", "state": "granted", "reason": "Về quê" },
+      { "code": "NV003", "in": -41, "days": 1, "kind": "sick", "state": "granted", "reason": "Sốt" },
+      { "code": "NV006", "in": -52, "days": 3, "kind": "personal", "state": "granted", "reason": "Em gái cưới" },
+      { "code": "NV003", "in": 3, "days": 1, "kind": "annual", "state": "asked", "reason": "Làm giấy tờ xe" },
+      { "code": "NV007", "in": 6, "days": 2, "kind": "annual", "state": "asked", "reason": "Đám cưới bạn thân" }
+    ],
+    "extras": [
+      { "monthsAgo": 2, "codes": ["NV003"], "kind": "bonus", "label": "Thưởng doanh số cao nhất", "amount": 1000000 },
+      { "monthsAgo": 1, "codes": ["NV006"], "kind": "advance", "label": "Tạm ứng", "amount": 3000000 },
+      { "monthsAgo": 1, "codes": ["NV001", "NV002", "NV003", "NV004", "NV006", "NV007"], "kind": "bonus", "label": "Thưởng tháng đạt kế hoạch", "amount": 500000 },
+      { "monthsAgo": 0, "codes": ["NV007"], "kind": "advance", "label": "Tạm ứng", "amount": 2000000 }
+    ]
+  }
+}
