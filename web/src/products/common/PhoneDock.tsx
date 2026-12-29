@@ -18,7 +18,7 @@ const PHONE = '(max-width: 820px)';
 
 // The back button of the phone closes what is open. An open layer is an entry of its own in the history; a page chosen from it takes that entry's place.
 type Layer = '' | 'add' | 'more';
-function useLayer() {
+export function useLayer() {
   const [layer, setLayer] = useState<Layer>('');
   useEffect(() => { const back = () => setLayer(''); window.addEventListener('popstate', back); return () => window.removeEventListener('popstate', back); }, []);
   const mine = () => (window.history.state as { layer?: boolean } | null)?.layer === true;
@@ -32,7 +32,7 @@ function useLayer() {
 
 // The keyboard on the screen takes the place of the bar. Browsers do not say that it is open: a text field has the focus, and what is visible gets much lower.
 const TYPING = 'textarea, input:not([type="checkbox"], [type="radio"], [type="button"], [type="submit"], [type="file"], [type="color"], [type="range"], [type="date"], [type="time"])';
-function useKeyboard() {
+export function useKeyboard() {
   const [up, setUp] = useState(false);
   useEffect(() => {
     const view = window.visualViewport; const touch = window.matchMedia('(pointer: coarse)'); let full = 0; let width = 0; let seen = false; let timer = 0;

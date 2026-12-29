@@ -18,7 +18,7 @@ func (s *Suite) addAccess(ctx context.Context, file []byte, policy *access.Polic
 		return err
 	}
 	if s.HR != nil {
-		policy, more = s.HR.policy(policy), slices.Concat(hrSettings, more)
+		policy, more = s.HR.policy(policy), slices.Concat(hrSettings, more, menuPlace)
 	}
 	if s.settings, err = settings.New(s.DB, s.Config, file); err != nil {
 		return err

@@ -1,5 +1,6 @@
 import AppShell, { type Product } from '../common/AppShell';
 import type { MenuSection } from '../common/sections';
+import { twoLooks } from '../common/twoLooks';
 import './look.css';
 import Audit from '../../domains/access/Audit';
 import Users from '../../domains/access/Users';
@@ -23,6 +24,7 @@ const sections = (): MenuSection[] => [
 ];
 
 const nhanSu: Product = {
+  layouts: ['side', 'top'], pile: twoLooks(import.meta.glob<string>('./bo-cuc/*.webp', { eager: true, query: '?url&no-inline', import: 'default' })),
   sections, order: ['home', 'calendar', 'clock', 'sun', 'money', 'users', 'person'], visitors: () => ['owner', 'manager', 'accountant', 'staff'],
   route(path, props) {
     if (path === '/cau-hinh') return <Settings {...props} />;

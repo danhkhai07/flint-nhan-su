@@ -1,0 +1,6 @@
+/* Where the pile of layouts stands: in the first line of the page, at its right end. */
+@media (min-width: 821px) {
+  .content { position: relative; } .pile { top: 26px; right: clamp(16px, 2vw, 32px); } [data-layout="side"] .content > .page > .page-head { padding-right: var(--pile-room, 0px); }
+  [data-layout="top"] .content > .pile { position: fixed; z-index: 31; top: 5px; right: 22px; } [data-layout="top"] .content > .pile[data-open] { z-index: 48; } .top-line { padding-right: calc(24px + var(--pile-room, 0px)); }
+  .at-till > .pile { top: 19px; right: 16px; } [data-layout="top"] .at-till > .pile { top: 9px; } .pos-top { padding-right: var(--pile-room, 0px); }
+}

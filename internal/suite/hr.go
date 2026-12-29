@@ -92,6 +92,9 @@ func readNetworks(raw json.RawMessage) (any, bool) {
 	return list, !slices.ContainsFunc(list.([]string), func(a string) bool { _, err := netip.ParseAddr(a); return err != nil })
 }
 
+// menuPlace is for a program without the sales pages, which have the same setting of their own.
+var menuPlace = []settings.Definition{{Key: "layout", Name: "Vị trí menu", Check: settings.OneOf("side", "top")}}
+
 var hrSettings = func() []settings.Definition {
 	percent, money := settings.Number(0, 100), settings.Number(0, 1e10)
 	more := settings.Number(100, 1000) // of the ordinary hour

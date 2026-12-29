@@ -159,6 +159,9 @@ func TestClockingIn(t *testing.T) {
 	}
 	c.no(400, "", "chu", "PUT", "/api/settings", M{"hr": M{"networks": L{"nhà"}}})
 	c.ok("chu", "PUT", "/api/settings", M{"hr": M{"selfPunch": false}})
+	c.ok("chu", "PUT", "/api/settings", M{"layout": "top"})
+	c.no(400, "", "chu", "PUT", "/api/settings", M{"layout": "grid"})
+	c.no(403, "", "an", "PUT", "/api/settings", M{"layout": "side"})
 	c.no(400, "Quản lý chấm công", "an", "POST", "/api/hr/me/punch", M{})
 }
 

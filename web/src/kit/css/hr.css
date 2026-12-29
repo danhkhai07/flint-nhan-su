@@ -107,3 +107,5 @@
 }
 @media print { .no-print { display: none !important; } .hr-net { border: 1px solid #ccc; background: none; color: #000; } .hr-net * { color: #000 !important; } }
 @media (prefers-reduced-motion: reduce) { .hr-bar span, .hr-punch > button, .hr-start li > *, button.hr-dot, .hr-todo .icon { transition: none; } .hr-spot .hr-shift { animation: none; } }
+/* Quiet words in a table: this came with the styles of the till. */
+.quiet { padding: 4px 0; font-weight: 500; }

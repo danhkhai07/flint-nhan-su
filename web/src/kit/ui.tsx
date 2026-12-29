@@ -5,8 +5,9 @@ import { Link } from '../shared/router';
 import { asset } from '../shared/site';
 import type { App } from '../shared/types.gen';
 import { Icon } from './icons';
-import { topMenu } from './layout';
+import { isDense, topMenu } from './layout';
 import { Thumb, useExit } from './motion';
+import { Front, InPane, PaneSheet, useTabTitle } from './pane';
 
 // Pages of one section share a heading: the current page is the title, its neighbours sit beside it.
 export interface SectionInfo { label: string; links: MenuLink[]; path: string }
@@ -14,8 +15,8 @@ export type MenuLink = [path: string, label: string, needs: string];
 export const Section = createContext<SectionInfo | null | undefined>(null);
 // With the menu on top the search box of a list sits in the page heading, between the title and the buttons.
 export function useHeadSlot() {
-  const [slot, setSlot] = useState<Element | null>(null);
-  useLayoutEffect(() => { if (topMenu()) setSlot(document.querySelector('.head-search')); }, []);
+  const [slot, setSlot] = useState<Element | null>(null); const on = topMenu();
+  useLayoutEffect(() => { setSlot(on ? document.querySelector('.head-search') : null); }, [on]);
   return slot;
 }
 // A row of tabs wider than the phone starts at the chosen one.
@@ -23,15 +24,33 @@ function useInView(of: string, deps: readonly unknown[]) { const ref = useRef<HT
 export function PageHead({ title, children, sub }: { title: string; children?: ReactNode; sub?: ReactNode }) {
   const row = useInView('[aria-current]', []);
   const section = useContext(Section); const here = section && section.links.length > 1 && section.links.find(([to]) => to === section.path);
+  useTabTitle(here ? here[1] : title);
   return <div className="page-head">
     <div><h1>{here ? here[1] : title}</h1>{sub && <p className="muted">{sub}</p>}</div>
     {topMenu() && <div className="head-search" />}
     {children && <div className="page-actions">{children}</div>}
+    {isDense() && <div className="head-tools" />}
     {here && <nav className="heads" ref={row} aria-label={section.label}>{section.links.map(([to, label]) => <Link key={to} to={to} aria-current={to === section.path ? 'page' : undefined}>{label}</Link>)}</nav>}
   </div>;
 }
 
-export function Modal({ title, onClose, children, wide, footer, sheet, sub, className = '' }: { title: string; onClose: () => void; children?: ReactNode; wide?: boolean; footer?: ReactNode; sheet?: boolean; sub?: ReactNode; className?: string }) {
+interface ModalProps { title: string; onClose: () => void; children?: ReactNode; wide?: boolean; footer?: ReactNode; sheet?: boolean; sub?: ReactNode; className?: string }
+// Where a sheet goes that need not cover the page: a place that the product draws beside the list. Without one it slides in over the page.
+export const SheetPlace = createContext<HTMLElement | null>(null);
+/** A `sheet` shows one record from the side of the page, or in place where the layout keeps details beside the list. */
+export function Modal(props: ModalProps) {
+  const front = useContext(Front); const place = useContext(SheetPlace); if (useContext(InPane) && props.sheet) return <PaneSheet {...props} />;
+  if (place && props.sheet) return createPortal(<Beside {...props} place={place} />, place);
+  return front && <Dialog {...props} />;
+}
+function Beside({ title, sub, footer, children, className = '', place }: ModalProps & { place: HTMLElement }) {
+  const ref = useRef<HTMLElement>(null); const old = () => place.querySelectorAll('.was').forEach((x) => x.remove());
+  // What was open before stays in view until this one has something to show, so nothing blinks.
+  useLayoutEffect(() => { if (children) old(); }, [Boolean(children)]);
+  useLayoutEffect(() => { const el = ref.current; return () => { if (!el?.querySelector('.modal-body')?.childElementCount) return; old(); const copy = el.cloneNode(true) as HTMLElement; copy.classList.add('was'); copy.inert = true; copy.setAttribute('aria-hidden', 'true'); place.append(copy); const from = el.querySelector('.modal-body'); const to = copy.querySelector('.modal-body'); if (from && to) to.scrollTop = from.scrollTop; setTimeout(() => copy.remove(), 300); }; }, []);
+  return <section ref={ref} className={'beside ' + className} aria-label={title}><header className="modal-head"><div><h2>{title}</h2>{sub}</div>{footer && <div className="modal-foot">{footer}</div>}</header><div className="modal-body">{children}</div></section>;
+}
+function Dialog({ title, onClose, children, wide, footer, sheet, sub, className = '' }: ModalProps) {
   const ref = useRef<HTMLDivElement>(null); const shell = useRef<HTMLDivElement>(null); useExit(shell, 170); const [prev] = useState(() => document.activeElement); // before a field with autoFocus takes it
   useEffect(() => {
     if (!ref.current?.contains(document.activeElement)) ref.current?.focus();

@@ -74,7 +74,7 @@ Chủ cửa hàng, quản lý, kế toán, nhân viên. Quyền `staff` là hồ
 | `socialPct`, `healthPct`, `jobPct`, `employerPct`, `insuranceCap`, `jobCap` | Tỷ lệ bảo hiểm và mức lương đóng tối đa |
 | `selfRelief`, `dependentRelief`, `flatPct`, `flatFrom` | Giảm trừ bản thân, người phụ thuộc, và mức khấu trừ thuế 10% |
 
-Khóa `layout` chọn menu: `side` bên trái, `top` nằm ngang.
+Khóa `layout` chọn menu: `side` bên trái, `top` nằm ngang. Đổi được ở xấp ảnh góc phải đầu mỗi trang (người có quyền Cấu hình mới thấy) hoặc ở trang Cấu hình.
 
 ## Quy tắc nghiệp vụ
 
